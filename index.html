@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road Runner kitchen training</title>
+<meta name="claude:search" content="A phone-friendly training course for junior chefs at Road Runner: seven short modules on hygiene, temperatures, cross-contamination, the 14 allergens, daily HACCP checks, a step-by-step KitchTech logging guide and kitchen standards, then a 19-question test and an on-screen certificate. Styled like a kitchen order ticket in ketchup red and mustard yellow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@600;700&display=swap">
+<style>
+/* VOICE  friendly head chef talking to a new starter: short, direct, no jargon
+   IDEA   a kitchen order ticket on the pass: each module is a ticket, ticked off when done
+   PICTURE the ticket rail at the top with seven tickets and your progress
+   COLOUR ketchup red, mustard yellow, charcoal on warm white; same at night on charcoal
+   TYPE   Archivo Narrow for ticket headings, Archivo for text
+   LAYOUT one phone column, max 760px; rail scrolls sideways on small screens */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#16130f);--ink:light-dark(#1c1916,#f3eee7);--soft:light-dark(#6b625a,#b3a99e);--card:light-dark(#ffffff,#221e19);--line:light-dark(#e6ded3,#3a332b);--red:#d62a1f;--mus:#f2b705;--ok:#2e8b3e;--head:"Archivo Narrow","Arial Narrow",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,7vw,46px)}h2{font-size:clamp(26px,5vw,34px)}h3{font-size:20px}
+p{margin:0 0 .8em}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);background:var(--card);font-weight:800;text-decoration:none;color:inherit}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff}
+.btn.full{width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff;padding:22px 0 0}
+.top .k{font:700 14px var(--head);opacity:.85}
+.top h1{margin:4px 0 6px}
+.top p{opacity:.92;max-width:52ch}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 16px 0;margin:0 -16px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.tk{flex:none;scroll-snap-align:start;width:150px;background:#fffdf7;color:#1c1916;border-radius:6px 6px 0 0;padding:12px 12px 18px;text-decoration:none;position:relative;transition:transform .2s;--m:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;-webkit-mask:var(--m);mask:var(--m)}
+.tk:hover{transform:translateY(-3px)}
+.tk b{display:block;font:700 13px var(--head);color:#8a7f73}
+.tk span{display:block;font:700 18px/1.1 var(--head);margin-top:4px}
+.tk i{display:block;margin-top:8px;font-style:normal;font-size:13px;font-weight:600}
+.tk.done i{color:var(--ok)}.tk.on{outline:3px solid var(--mus);outline-offset:-3px}
+.tk.test{background:var(--mus)}
+.prog{display:flex;align-items:center;gap:12px;padding:14px 0 18px;font-weight:600;font-size:14px}
+.bar{flex:1;height:10px;border-radius:99px;background:rgb(255 255 255/.3);overflow:hidden}.bar i{display:block;height:100%;background:var(--mus);width:0;transition:width .4s}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="k">Road Runner · kitchen training</div>
+    <h1>Welcome to the kitchen</h1>
+    <p>Seven short tickets, about 5 minutes each. Read them, then pass the test to get your certificate. Your progress is saved on this phone.</p>
+    <nav class="rail" id="rail" aria-label="Training modules"></nav>
+    <div class="prog"><span id="progTxt">0 of 7 done</span><div class="bar"><i id="progBar"></i></div></div>
+  </div>
+</header>
+
+<style>
+main{padding:22px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.card h3{display:flex;gap:10px;align-items:center}
+.card ul{padding-left:1.2em;margin:0}.card li{margin-bottom:.4em}
+.rule{border-left:6px solid var(--red);padding:12px 14px;background:color-mix(in srgb,var(--red) 9%,var(--card));border-radius:0 10px 10px 0;margin:0 0 14px;font-weight:600}
+.temps{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin-bottom:14px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.t b{display:block;font:700 30px/1 var(--head);color:var(--red);white-space:nowrap}
+.t span{font-size:14px;font-weight:600}
+.al{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.al li{background:color-mix(in srgb,var(--mus) 22%,var(--card));border-radius:8px;padding:8px 10px;font-weight:600;font-size:15px;margin:0}
+.kq{border:2px dashed var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.kq p{font-weight:700}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);margin-bottom:8px;min-height:48px}
+.opt.right{background:color-mix(in srgb,var(--ok) 18%,var(--card));border-color:var(--ok)}
+.opt.wrong{background:color-mix(in srgb,var(--red) 14%,var(--card));border-color:var(--red)}
+.fb{font-size:15px;margin:4px 0 0;display:none}.fb.on{display:block}
+.nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.small{font-size:14px;color:var(--soft)}
+.steps{list-style:none;counter-reset:st;padding:0;margin:0}.steps li{counter-increment:st;position:relative;padding:4px 0 10px 44px;margin:0}.steps li::before{content:counter(st);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:700 15px/30px var(--head);text-align:center}
+.done-tag{display:inline-block;background:var(--ok);color:#fff;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+</style>
+<main class="wrap" id="view" tabindex="-1"></main>
+
+<style>
+.cert{background:#fffdf7;color:#1c1916;border:3px solid #1c1916;border-radius:6px;padding:26px 20px;text-align:center;position:relative;overflow:hidden}
+.cert::before{content:"";position:absolute;inset:8px;border:2px dashed var(--red);border-radius:3px;pointer-events:none}
+.cert .k{font:700 14px var(--head);color:var(--red)}
+.cert h2{font-size:clamp(28px,6vw,40px);margin:6px 0}
+.cert .nm{font:700 clamp(26px,6vw,36px)/1.1 var(--head);border-bottom:2px solid #1c1916;display:inline-block;padding:0 10px 4px;margin:10px 0}
+.cert .row{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.cert .row b{display:block;font:700 20px var(--head)}
+.field{width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:0 14px;font-size:16px;background:var(--card);margin:6px 0 12px}
+.score{font:800 56px/1 var(--head);color:var(--red)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;display:none;z-index:9}
+</style>
+<footer class="wrap small" style="padding:0 16px 40px;text-align:center">Prepared by Hiago Oliveira for the Road Runner kitchen team</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const M = [
+ { id:"hygiene", n:1, t:"You and hygiene", min:4,
+   rule:"Clean hands, clean whites, and tell the chef if you're sick. That's most of food safety.",
+   cards:[
+    ["Wash your hands properly",["Warm water and soap, 20 seconds, rub between fingers and thumbs, dry with paper towel.","When: start of shift, after the toilet, after raw chicken or meat, after eggs, after bins or cleaning, after your phone or face, and between tasks."]],
+    ["If you're sick, tell us first",["Vomiting or diarrhoea: call the head chef before your shift. Stay off until you've been clear of symptoms for 48 hours.","Cuts go under a blue plaster, then a glove."]],
+    ["Look the part",["Clean whites and apron every shift. Hair tied back and covered.","No jewellery except a plain band. Short, clean nails, no nail varnish.","No eating, vaping or phones at the station."]]],
+   q:{q:"You had diarrhoea last night but feel OK now. What do you do?",o:["Come in, you feel fine","Call the head chef before your shift and stay off until 48 hours clear","Come in and just wash your hands more"],a:1,e:"You can still spread the bug when you feel better. 48 hours clear first."}},
+ { id:"temps", n:2, t:"Temperatures", min:6,
+   rule:"Bacteria grow fastest between 5°C and 63°C. Keep food out of that zone.",
+   temps:[["75°C","Cook: core of chicken, patties, fish"],["63°C","Hot hold: cheese sauce, bacon jam"],["0–5°C","Fridges"],["−18°C","Freezers"],["2 hrs","Max to cool into the fridge"]],
+   cards:[
+    ["Probe it, every time",["Tenders, popcorn chicken, chicken burger fillets, smash patties and fish all need 75°C or more in the core.","Probe the thickest piece. Clean and sanitise the probe between items."]],
+    ["Cooling and reheating",["Cool in shallow trays or over an ice bath, then into the fridge within 2 hours. Never leave it on the counter.","Reheat once only, to 75°C or more in the core. Follow the HACCP book if it says different."]],
+    ["Hot holding and thawing",["Cheese sauce and bacon jam stay at 63°C or more in the bain-marie. Check and log every 2 hours.","Thaw in the fridge, labelled, never on the counter or in warm water."]]],
+   q:{q:"The cheese sauce in the bain-marie reads 55°C. What do you do?",o:["Stir it and leave it","Tell the chef straight away: it needs reheating or binning, and a note in the log","Turn the bain-marie up and say nothing"],a:1,e:"Below 63°C is a problem. The chef decides: reheat once if it's only been a short time, bin it if nobody knows how long."}},
+ { id:"cross", n:3, t:"Raw chicken and cross-contamination", min:4,
+   rule:"Raw chicken never touches anything that's ready to eat. Not the board, not the tongs, not your hands.",
+   cards:[
+    ["Keep raw separate",["Raw chicken in its buttermilk marinade goes on the bottom shelf, covered.","Fridge order: ready-to-eat at the top, raw meat and chicken at the bottom."]],
+    ["Boards, tongs and hands",["Use the right colour board and separate tongs for raw.","After handling raw chicken: wash your hands before touching anything else.","Never wash raw chicken: it splashes bacteria around the sink."]],
+    ["Clean and sanitise",["Clean first (remove the dirt), then sanitise, and leave the sanitiser on for its contact time.","Clean as you go. A messy station is how mistakes happen."]]],
+   q:{q:"You've just breaded raw chicken. Next job is slicing tomatoes. What first?",o:["Wipe your hands on your apron","Wash your hands, use a clean board and knife","Use the same board, it's just tomatoes"],a:1,e:"Tomatoes are eaten raw. Anything from the chicken goes straight into a customer."}},
+ { id:"allergens", n:4, t:"The 14 allergens", min:5,
+   rule:"Never guess about allergens. If you're not sure, ask the chef. \"It should be fine\" can put someone in hospital.",
+   al:["Celery","Cereals with gluten","Crustaceans","Eggs","Fish","Lupin","Milk","Molluscs","Mustard","Tree nuts","Peanuts","Sesame","Soya","Sulphites"],
+   cards:[
+    ["What's in our food",["The chicken breading has wheat, celery salt and mustard. The buns have wheat, milk and soya.","Check the allergen matrix for every dish and dip. If it isn't on there, ask before you answer."]],
+    ["Shared fryers",["Fries, corn ribs and fried chicken share the beef-tallow fryers. So the fries can carry gluten, and they're not vegetarian or vegan.","Never call anything \"gluten free\" because the ingredients look safe."]],
+    ["When there's an allergy order",["Tell the chef. Clean the area, fresh gloves, clean boards and utensils.","Keep the dish apart until it goes out."]]],
+   q:{q:"A customer asks if the fries are safe for a coeliac. What's the right answer?",o:["Yes, potatoes have no gluten","They're cooked in fryers shared with breaded chicken, so they may contain gluten. Let me check with the chef","Yes, if you ask for no salt"],a:1,e:"The breading leaves gluten in the oil. Be honest and get the chef."}},
+ { id:"haccp", n:5, t:"Daily HACCP checks in KitchTech", min:6,
+   rule:"If it isn't written down, it didn't happen. And if you didn't do it, don't write it.",
+   cards:[
+    ["What gets checked",["Opening: fridge and freezer temperatures (SC2 Refrigeration).","Deliveries: temperature, dates and packaging (SC1). Chilled at 5°C or below, frozen at −18°C.","Cooking, cooling and reheating: probe and log each batch (SC3).","Hot holding every 2 hours. Thawing: start and finish. Probe check and the cleaning checklists."]],
+    ["How to log it",["Probe, then write the reading and the time straight away.","Log it in KitchTech as soon as you can, with the real time and your own name.","Pick the right item. If the batch or item is missing, tell the chef, don't pick a random one."]],
+    ["Honest records",["Only log what you did yourself. If someone else cooked it, they log the cooking.","Never copy the cooking time into cooling, and never type a temperature you didn't take.","If a check fails: tell the chef, fix it, and write down what you did."]]],
+   q:{q:"You forgot to probe a batch of tenders that already went out. What do you do?",o:["Log 76°C, it was probably fine","Tell the chef. Don't log a reading you didn't take","Copy yesterday's reading"],a:1,e:"A made-up record is worse than a missing one. Tell the chef and probe every batch from now on."}},
+ { id:"kitchtech", n:6, t:"KitchTech step by step", min:7,
+   rule:"Log as yourself, log the real reading at the real time, and only log what you did.",
+   note:"This guide follows Road Runner's KitchTech as it was set up in late November. Some fixes have been asked for (batch codes, a hot holding form, new names), so a few screens may already look different. If something doesn't match, ask the chef.",
+   cards:[
+    ["Which form, when",["SC2 Refrigeration: every unit by name, twice a day: Pizza 1, 2 and 3, Grill 1 to 4, Dough fridge, Walk in and Freezer.","SC1 Delivery: every item delivered, with its batch code, use-by date and temperature.","SC3 Cook/Cool/Reheat: every batch you cook, cool or reheat. Pick the right tab.","Thawing Record: every frozen item you defrost.","Probe check: the monthly probe calibration check (it may show as \"Monthly Management HACCP Check\").","Cleaning: the Daily Grill and Daily Back checklists every day, plus the weekly checklists."]],
+    ["Watch out for these",["The food list opens with an item already picked (\"1\\2 chiken\"). Always pick the right item yourself.","The list has duplicates and odd spellings. If you can't find your item, ask the chef which one to use. Don't pick something similar.","The thawing form may still be called \"Bonobo - Thawing Record\", and the product box may already say \"Chorizo\". Clear it and type the real product.","There's no hot holding form yet. Ask the chef where to record the cheese sauce and bacon jam checks."]]],
+   steps:[
+    ["Logging a cook, cool or reheat (SC3)",["Probe it, then write the reading and the time down straight away.","Open SC3 Cook/Cool/Reheat and pick the tab: Cook, Cool or Reheat.","Staff member: pick your own name. Never anyone else's.","Food item: change it from the item that's already picked to the food you actually cooked.","Batch code: there's no field yet. When it's added, use the batch from the delivery or prep label.","Temperature: the exact reading, decimals and all. Check the number on screen is what you typed.","Time: the real time you took the reading. A cooling time is when it went into the fridge, never the cooking time copied.","Save it, then check it shows in the report.","If a reading fails: tell the chef straight away. There's no comment box on Cook yet, so the chef decides where the corrective action goes."]],
+    ["Logging fridges and deliveries",["SC2: go unit by unit and log the temperature on that unit's display or your probe. Fridges 0 to 5°C, freezer −18°C or colder.","SC1: for each item, log the batch code and use-by date from the label and the temperature. Chilled at 5°C or below, frozen at −18°C or colder.","Anything out of range: tell the chef before you put it away."]],
+    ["Logging a thaw",["When it goes into the fridge to thaw: log the product, start temperature, date and time.","When it's fully thawed: log the finish date, time and core temperature.","Use the real times, in Irish time."]],
+    ["Before you finish your shift",["Check today's records for anything you missed.","If you forgot to log a reading you did take, log it now with the real time and tell the chef it was entered late.","If you didn't take a reading, don't invent one. Tell the chef.","Tick your cleaning checklist."]]],
+   q:{q:"You open SC3 and the food item already says \"1\\2 chiken\", but you cooked smash patties. What do you do?",o:["Leave it, it's just the default","Change it to the smash patties item (ask the chef if you can't find it)","Log it under chicken anyway"],a:1,e:"The default isn't your food. A record under the wrong item is a wrong record."}},
+ { id:"standards", n:7, t:"Kitchen standards", min:5,
+   rule:"Label it, rotate it, clean it. Every shift, every container.",
+   cards:[
+    ["Labels on everything",["Every container: what it is, date made, use-by date and your initials.","No label, no use. If you find an unlabelled tub, ask or bin it."]],
+    ["Rotate stock (FIFO)",["First in, first out: new stock goes behind the old.","Check use-by dates when you set up. Out of date goes in the bin, and tell the chef."]],
+    ["Set up and close down",["Before service: check the prep list, set up your station, fill your mise en place.","During quiet times: restock and wipe down.","Close: clean your station, cover and label everything, take out bins, tick the cleaning checklist.","Chemicals stay labelled and away from food. Report any sign of pests straight away."]]],
+   q:{q:"You find a tub of mayo sauce in the walk-in with no label. What do you do?",o:["Use it, it smells fine","Ask the chef; if nobody knows when it was made, bin it","Write today's date on it"],a:1,e:"Without a label nobody knows how old it is. Never guess a date."}}
+];
+const TEST = [
+ {q:"What's the danger zone for bacteria?",o:["0°C to 5°C","5°C to 63°C","63°C to 100°C"],a:1},
+ {q:"How long should you wash your hands for?",o:["5 seconds","20 seconds","2 minutes"],a:1},
+ {q:"What core temperature must chicken tenders reach?",o:["63°C","70°C","75°C or more"],a:2},
+ {q:"Cheese sauce in the bain-marie must stay at…",o:["63°C or more","50°C or more","Room temperature"],a:0},
+ {q:"How long can cooked food take to get into the fridge?",o:["Up to 2 hours","Overnight","Until the end of service"],a:0},
+ {q:"Where does raw chicken go in the fridge?",o:["Top shelf","Bottom shelf, covered","Next to the sauces"],a:1},
+ {q:"How many times can you reheat food?",o:["Once","Twice","As many as needed"],a:0},
+ {q:"You had vomiting yesterday. When can you come back?",o:["Tomorrow","When you've been clear for 48 hours","Straight away with gloves"],a:1},
+ {q:"Are our fries gluten free?",o:["Yes","No: they share fryers with breaded chicken","Only the skinny ones"],a:1},
+ {q:"Are our fries vegetarian?",o:["Yes","No: they're cooked in beef tallow","Only at lunch"],a:1},
+ {q:"A customer asks about an allergen you don't know. You…",o:["Say it should be fine","Check the allergen matrix or ask the chef","Guess from the menu"],a:1},
+ {q:"What goes on every label?",o:["Just the name","Name, date made, use-by date and your initials","Your initials only"],a:1},
+ {q:"How do you thaw frozen food?",o:["On the counter","In the fridge, labelled","In warm water"],a:1},
+ {q:"You didn't probe a batch. What do you log?",o:["A normal reading","Nothing made up: tell the chef","Yesterday's reading"],a:1},
+ {q:"Clean then sanitise: why both?",o:["Sanitiser doesn't work on dirt, so clean first","Sanitising alone is enough","Cleaning alone is enough"],a:0},
+ {q:"In KitchTech, whose name goes on a record?",o:["Whoever is on the pass","Your own, for what you did yourself","The head chef's"],a:1},
+ {q:"How do you log a thaw in KitchTech?",o:["One entry when it's thawed","The start when it goes in the fridge, and the finish when it's thawed","No record needed"],a:1},
+ {q:"The SC3 food item already shows an item when you open it. You…",o:["Leave it","Always pick the food you actually cooked","Pick anything close"],a:1},
+ {q:"What time goes on a cooling record?",o:["The cooking time","The real time it went into the fridge","The end of service"],a:1}
+];
+const KEY="rrTraining.v1", PASS=80;
+let S={done:{},name:"",best:null,passedAt:null,code:""};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const doneCount=()=>M.filter(m=>S.done[m.id]).length;
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2200)}
+
+function rail(cur){
+  $("#rail").innerHTML=M.map(m=>`<a class="tk ${S.done[m.id]?"done":""} ${cur===m.id?"on":""}" href="#${m.id}"><b>Ticket ${m.n} · ${m.min} min</b><span>${m.t}</span><i>${S.done[m.id]?"✓ Done":"To do"}</i></a>`).join("")+
+    `<a class="tk test ${cur==="test"||cur==="certificate"?"on":""}" href="#test"><b>Final</b><span>Test and certificate</span><i>${S.passedAt?"✓ Passed":TEST.length+" questions"}</i></a>`;
+  const n=doneCount();$("#progTxt").textContent=`${n} of ${M.length} done`+(S.passedAt?" · test passed":"");$("#progBar").style.width=(n/M.length*100)+"%";
+  const on=$(".tk.on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});
+}
+
+function home(){
+  const n=doneCount(), next=M.find(m=>!S.done[m.id]);
+  $("#view").innerHTML=`
+   <div class="card"><h2>How it works</h2>
+    <ul><li>Tap a ticket above, or start with the first one.</li><li>Each ticket ends with a quick question. Get it right to tick it off.</li><li>When all ${M.length} are done, take the ${TEST.length}-question test. Pass with ${PASS}% and show your certificate to the head chef.</li></ul></div>
+   <a class="btn go full" href="#${next?next.id:"test"}">${n===0?"Start ticket 1":next?"Continue: ticket "+next.n:"Take the test"}</a>
+   <p class="small" style="margin-top:14px">Road Runner's HACCP book and your head chef always come first. If anything here doesn't match what you're told on shift, ask.</p>`;
+}
+
+function module(m){
+  const i=M.indexOf(m), prev=M[i-1], next=M[i+1];
+  $("#view").innerHTML=`
+   <p class="small">Ticket ${m.n} of ${M.length} · about ${m.min} minutes ${S.done[m.id]?'<span class="done-tag">Done</span>':""}</p>
+   <h2>${m.t}</h2>
+   <p class="rule">${esc(m.rule)}</p>
+   ${m.temps?`<div class="temps">${m.temps.map(t=>`<div class="t"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div>`:""}
+   ${m.al?`<div class="card"><h3>The 14 allergens</h3><ul class="al">${m.al.map(a=>`<li>${a}</li>`).join("")}</ul></div>`:""}
+   ${m.note?`<div class="card small" style="border-left:6px solid var(--mus)">${esc(m.note)}</div>`:""}
+   ${m.cards.map(c=>`<div class="card"><h3>${esc(c[0])}</h3><ul>${c[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
+   ${(m.steps||[]).map(c=>`<div class="card"><h3>${esc(c[0])}</h3><ol class="steps">${c[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`).join("")}
+   <div class="kq"><p>Quick check: ${esc(m.q.q)}</p>${m.q.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}<p class="fb" id="fb"></p></div>
+   <div class="nav">${prev?`<a class="btn" href="#${prev.id}">← Ticket ${prev.n}</a>`:`<a class="btn" href="#home">← Start</a>`}${next?`<a class="btn go" href="#${next.id}">Ticket ${next.n} →</a>`:`<a class="btn go" href="#test">Take the test →</a>`}</div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    const j=+b.dataset.j, ok=j===m.q.a;
+    document.querySelectorAll(".opt").forEach((x,k)=>{x.classList.toggle("right",ok&&k===m.q.a);x.classList.toggle("wrong",k===j&&!ok)});
+    const fb=$("#fb");fb.className="fb on";fb.innerHTML=ok?`<b>Correct.</b> ${esc(m.q.e)} Ticket ${m.n} done.`:`<b>Not quite.</b> Read the ticket again and try another answer.`;
+    if(ok&&!S.done[m.id]){S.done[m.id]=Date.now();save();rail(m.id);toast(`Ticket ${m.n} done`)}
+  }));
+}
+
+function test(){
+  if(doneCount()<M.length){
+    const left=M.filter(m=>!S.done[m.id]);
+    $("#view").innerHTML=`<h2>Final test</h2><div class="card"><p>Finish all ${M.length} tickets first. Still to do:</p><ul>${left.map(m=>`<li><a href="#${m.id}">Ticket ${m.n}: ${m.t}</a></li>`).join("")}</ul></div>`;return;
+  }
+  const qs=TEST.map((q,i)=>({...q,i})).sort(()=>Math.random()-.5);
+  $("#view").innerHTML=`<h2>Final test</h2><p>${TEST.length} questions. You need ${PASS}% (${Math.ceil(TEST.length*PASS/100)} right) to pass.${S.best!=null?` Your best so far: ${S.best}%.`:""}</p>
+   <label for="nm"><b>Your full name</b> (goes on the certificate)</label><input class="field" id="nm" autocomplete="name" value="${esc(S.name)}">
+   <form id="tf">${qs.map((q,k)=>`<div class="card"><p><b>${k+1}. ${esc(q.q)}</b></p>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${q.i}" value="${j}" required> <span>${esc(o)}</span></label>`).join("")}</div>`).join("")}
+   <button class="btn go full" type="submit">Mark my test</button></form>`;
+  $("#tf").addEventListener("submit",e=>{
+    e.preventDefault();
+    const name=$("#nm").value.trim();
+    if(!name){toast("Add your name first");$("#nm").focus();return}
+    let right=0;TEST.forEach((q,i)=>{const p=document.querySelector(`input[name=q${i}]:checked`);if(p&&+p.value===q.a)right++});
+    const pct=Math.round(right/TEST.length*100);
+    S.name=name;if(S.best==null||pct>S.best)S.best=pct;
+    if(pct>=PASS&&!S.passedAt){S.passedAt=Date.now();S.code="RR-"+Math.random().toString(36).slice(2,6).toUpperCase()+"-"+right}
+    save();rail("test");
+    $("#view").innerHTML=`<h2>${pct>=PASS?"You passed":"Not this time"}</h2><div class="card" style="text-align:center"><div class="score">${pct}%</div><p>${right} of ${TEST.length} correct</p>
+     ${pct>=PASS?`<a class="btn go full" href="#certificate">See my certificate</a>`:`<p>You need ${PASS}%. Go back over the tickets and try again.</p><button class="btn go full" id="again">Try again</button>`}</div>
+     <div class="card"><h3>Your answers</h3><ul>${TEST.map((q,i)=>{const p=document.querySelector(`input[name=q${i}]:checked`);const ok=p&&+p.value===q.a;return `<li>${ok?"✓":"✗"} ${esc(q.q)}${ok?"":` <b>Answer: ${esc(q.o[q.a])}</b>`}</li>`}).join("")}</ul></div>`;
+    const ag=$("#again");if(ag)ag.addEventListener("click",test);
+    scrollTo(0,0);
+  });
+}
+
+function certificate(){
+  if(!S.passedAt){$("#view").innerHTML=`<h2>Certificate</h2><div class="card"><p>Pass the final test to get your certificate.</p><a class="btn go" href="#test">Go to the test</a></div>`;return}
+  const d=new Date(S.passedAt).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
+  $("#view").innerHTML=`
+   <div class="cert"><div class="k">Road Runner · kitchen training</div><h2>Certificate of completion</h2><p>This is to confirm that</p>
+    <div class="nm">${esc(S.name)}</div>
+    <p>has completed food safety, daily HACCP checks and kitchen standards training.</p>
+    <div class="row"><div>Score<b>${S.best}%</b></div><div>Date<b>${d}</b></div><div>Check code<b>${esc(S.code)}</b></div></div>
+    <p style="margin-top:22px;font-size:14px">Signed by head chef: ____________________</p></div>
+   <p class="small" style="margin-top:14px">Show this screen to the head chef, or take a screenshot and send it to them. This is in-house training, not an official qualification.</p>
+   <button class="btn full" id="cp">Copy result as text</button>`;
+  $("#cp").addEventListener("click",()=>{navigator.clipboard.writeText(`Road Runner kitchen training: ${S.name} passed with ${S.best}% on ${d}. Check code ${S.code}.`).then(()=>toast("Copied: paste it in WhatsApp")).catch(()=>toast("Couldn't copy: take a screenshot instead"))});
+}
+
+function route(){
+  const h=location.hash.slice(1)||"home";
+  const m=M.find(x=>x.id===h);
+  if(m)module(m);else if(h==="test")test();else if(h==="certificate")certificate();else home();
+  rail(m?m.id:h);scrollTo(0,h==="home"?0:document.querySelector(".top").offsetHeight-10);
+}
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
